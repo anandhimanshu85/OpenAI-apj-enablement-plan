@@ -79,7 +79,7 @@ Seller: This one will be different. I'll follow up next week.
 
 ## What I found when I ran it
 
-[Add 2 to 3 findings from your own run before you publish this file. For example: which rubric items you scored differently from the AI and who was right, one place the buyer broke character and how you fixed the prompt, and one change you made to the rubric.]
+The seller demonstrated good solution positioning and implementation awareness but lacked effective business discovery. The growing support-ticket backlog, its financial and operational impact, and key stakeholders were not properly explored. Success criteria and a clear, dated next step were also missing. Overall score: 1/10 – focus the next call on understanding business pain, quantifying impact and identifying the champion before pitching AI.
 
 ## Limits
 
