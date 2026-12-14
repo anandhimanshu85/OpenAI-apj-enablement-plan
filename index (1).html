@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APJ enablement plan: where the next hour goes</title>
+<style>
+:root{--bg:#f5f6f3;--ink:#1c2430;--mute:#5a6470;--line:#dadfd9;--card:#fff;--a:#1f6f4f;--on:#fff;--clay:#a4491f;--chip:#e5efe9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10171a;--ink:#e7eeea;--mute:#9bab9f;--line:#27342d;--card:#161f1d;--a:#5bc596;--on:#0e1713;--clay:#f0a06b;--chip:#1b2c25;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:940px;margin:0 auto;padding:40px 20px 56px}
+h1,h2{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);max-width:14em;letter-spacing:-.01em}
+h2{font-size:1.35rem;margin-bottom:6px}
+p{margin:0}
+.lede{margin-top:16px;max-width:44em;font-size:1.06rem}
+.note{margin-top:14px;padding:10px 14px;border-left:3px solid var(--clay);background:var(--card);color:var(--mute);font-size:.92rem;max-width:44em}
+section{margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.sub{color:var(--mute);max-width:44em;font-size:.95rem}
+.sl{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;margin-top:10px;font-size:.95rem}
+.sl output{color:var(--mute);font-size:.88rem;text-align:right}
+input[type=range]{width:100%;accent-color:var(--a)}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:16px 0 4px;background:var(--line)}
+.stack i{display:block;height:100%}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:20px}
+.col h3{font-size:1rem;margin:0 0 4px}
+.cov{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.cov b{display:block;height:100%;background:var(--a)}
+.cm{color:var(--mute);font-size:.85rem;margin:4px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+li em{font-style:normal;font-size:.82rem;white-space:nowrap;color:var(--a);font-weight:600}
+li em.part{color:var(--clay)}li em.def{color:var(--clay);text-decoration:underline}
+.sum{margin-top:18px;max-width:44em;min-height:3em}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.seg button{font:inherit;font-size:.9rem;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--a);color:var(--on);border-color:var(--a)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+svg{width:100%;height:auto;display:block}
+.lbl{font:13px system-ui,sans-serif;fill:var(--ink)}
+.val,.cap{font:12px system-ui,sans-serif;fill:var(--mute)}
+.okb{fill:var(--a)}.mb{fill:var(--clay)}
+.tl{stroke:var(--ink);stroke-dasharray:4 3}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:.86rem}
+.d{font-weight:600}.d.scale{color:var(--a)}.d.change{color:var(--mute)}.d.stop{color:var(--clay)}
+.small{margin-top:10px;color:var(--mute);font-size:.9rem;max-width:44em}
+footer{margin-top:44px;color:var(--mute);font-size:.88rem}
+@media (max-width:700px){.cols{grid-template-columns:1fr}.sl{grid-template-columns:1fr}.sl output{text-align:left}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Where should the next enablement hour go?</h1>
+<p class="lede">A regional team has a fixed number of hours. This model shows how I would split them across onboarding, launches and coaching, what gets deferred when priorities compete, how I would read readiness from behaviour, and how I would decide what to scale, change or stop.</p>
+<p class="note">This is an illustrative model with synthetic figures. It shows how I would plan and measure enablement and is not data from any employer.</p>
+</header>
+
+<section>
+<h2>Plan the quarter</h2>
+<p class="sub">The team has 2,000 hours this quarter (six specialists, illustrative). Move the sliders to change the split and watch what gets funded, trimmed or deferred.</p>
+<div id="sliders"></div>
+<div class="stack" id="stack" aria-hidden="true"></div>
+<div class="cols" id="cols"></div>
+<p class="sum" id="sum" aria-live="polite"></p>
+</section>
+
+<section>
+<h2>Read readiness from behaviour</h2>
+<p class="sub">Teal bars meet the target and clay bars miss it. For time to proficiency, lower is better.</p>
+<div class="seg" id="met" role="group" aria-label="Choose a metric"></div>
+<svg id="bars" role="img" aria-label="Bar chart of the chosen readiness metric by market with a target line"></svg>
+<p class="small" id="worst"></p>
+</section>
+
+<section>
+<h2>Decide what to scale, change or stop</h2>
+<p class="sub">Set the bar for each decision and see which programs clear it. Gain is the rise in observed behaviour for participants against a comparison group.</p>
+<div id="thr"></div>
+<table>
+<thead><tr><th>Program</th><th>Uptake</th><th>Gain</th><th>Decision</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="small">Sales leaders keep ownership of deals and forecasts. A gain here is evidence to weigh with them, not proof that training alone caused a result.</p>
+</section>
+
+<footer>
+<p>Built by Himanshu Anand. All figures are synthetic. The data sits in the script at the bottom of this file, so real figures can be swapped in.</p>
+</footer>
+</main>
+
+<script>
+const CAP=2000;
+const B=[
+{k:'onb',t:'New-hire onboarding',need:700,c:'var(--a)',items:[['Core new-hire pathway',300],['Local-language onboarding, Japan and Korea',160],['Readiness checks and observed practice',240]]},
+{k:'lau',t:'Product launches',need:650,c:'var(--mute)',items:[['Flagship launch for all markets',250],['Local adaptation of examples and language',200],['Country-leader and partner briefings',200]]},
+{k:'coa',t:'Ongoing coaching',need:900,c:'var(--clay)',items:[['Deal clinics with managers',300],['Call observation with follow-up on a later call',350],['Manager coaching prompts and routines',250]]}];
+const W0={onb:30,lau:25,coa:45};
+const M=[
+{n:'Singapore',ttp:66,beh:74,ev:64},
+{n:'India',ttp:74,beh:66,ev:58},
+{n:'Southeast Asia',ttp:82,beh:54,ev:47},
+{n:'ANZ',ttp:61,beh:77,ev:66},
+{n:'Japan',ttp:90,beh:52,ev:41},
+{n:'Korea',ttp:86,beh:57,ev:45}];
+const MD={
+ttp:{b:'Time to proficiency',t:'Time to proficiency, days from start date',lo:true,u:' days',tg:75},
+beh:{b:'Observed behaviour',t:'Observed behaviour, share of observed calls meeting the agreed criteria',lo:false,u:'%',tg:70},
+ev:{b:'Evaluations on track',t:'Customer evaluations on track, share moving forward against agreed success criteria',lo:false,u:'%',tg:60}};
+const P=[
+{n:'Deal clinics with managers',up:82,g:14},
+{n:'Call observation with follow-up on a later call',up:71,g:12},
+{n:'Pilot success-criteria workshop',up:68,g:11},
+{n:'Local-language onboarding, Japan and Korea',up:64,g:9},
+{n:'Launch webinar series',up:88,g:2},
+{n:'Global content library refresh',up:55,g:3}];
+const TH={scale:10,stop:4,up:65};
+let met='ttp';
+const $=id=>document.getElementById(id);
+
+function buildSliders(){
+$('sliders').innerHTML=B.map(b=>'<div class="sl"><label for="w-'+b.k+'">'+b.t+'</label><input type="range" id="w-'+b.k+'" min="0" max="100" value="'+W0[b.k]+'"><output id="p-'+b.k+'"></output></div>').join('');
+B.forEach(b=>$('w-'+b.k).addEventListener('input',alloc));
+}
+
+function alloc(){
+const w=B.map(b=>+$('w-'+b.k).value),tot=w.reduce((a,x)=>a+x,0)||1;
+let defH=0,defN=0,spare=0,stack='',cols='';
+B.forEach((b,i)=>{
+const pct=w[i]/tot,hrs=Math.round(pct*CAP);
+$('p-'+b.k).textContent=Math.round(pct*100)+'%, '+hrs+' h';
+stack+='<i style="width:'+(pct*100)+'%;background:'+b.c+'"></i>';
+let left=hrs,lis='';
+b.items.forEach(it=>{
+const g=Math.min(left,it[1]);left-=g;
+let st;
+if(g>=it[1])st='<em>Funded</em>';
+else if(g>0){st='<em class="part">'+g+' of '+it[1]+' h</em>';defH+=it[1]-g;defN++;}
+else{st='<em class="def">Deferred</em>';defH+=it[1];defN++;}
+lis+='<li><span>'+it[0]+'</span>'+st+'</li>';
+});
+spare+=left;
+const cov=Math.min(1,hrs/b.need);
+cols+='<div class="col"><h3>'+b.t+'</h3><div class="cov"><b style="width:'+Math.round(cov*100)+'%"></b></div><p class="cm">'+hrs+' h funded against '+b.need+' h of need</p><ul>'+lis+'</ul></div>';
+});
+$('stack').innerHTML=stack;
+$('cols').innerHTML=cols;
+$('sum').textContent=defN===0?'Every item is funded this quarter'+(spare>0?', with '+spare+' hours left over, so the split can shift toward the area with the weakest readiness.':'.'):
+'This split trims or defers '+defN+' item'+(defN>1?'s':'')+' worth '+defH+' hours'+(spare>0?', while '+spare+' hours sit unused in a bucket that is already fully funded. Moving them would close part of the gap.':'. The items at the bottom of each list go first, and I would agree that trade-off with the regional sales leader before the quarter starts.');
+}
+
+function bars(){
+const d=MD[met],tg=d.tg,mx=Math.max(tg,...M.map(m=>m[met]))*1.15,sc=520/mx;
+let s='<text x="0" y="14" class="cap">'+d.t+'</text>';
+M.forEach((m,i)=>{
+const y=28+i*34,v=m[met],ok=d.lo?v<=tg:v>=tg;
+s+='<text x="8" y="'+(y+16)+'" class="lbl">'+m.n+'</text>'+
+'<rect x="120" y="'+(y+3)+'" width="'+v*sc+'" height="16" rx="2" class="'+(ok?'okb':'mb')+'"/>'+
+'<text x="'+(126+v*sc)+'" y="'+(y+16)+'" class="val">'+v+d.u+'</text>';
+});
+const x=120+tg*sc,yb=28+6*34;
+s+='<line x1="'+x+'" x2="'+x+'" y1="22" y2="'+(yb-6)+'" class="tl"/><text x="'+(x+5)+'" y="'+(yb+8)+'" class="cap">Target '+tg+d.u+'</text>';
+$('bars').setAttribute('viewBox','0 0 800 '+(yb+20));
+$('bars').innerHTML=s;
+const w=[...M].sort((a,b)=>d.lo?b[met]-a[met]:a[met]-b[met])[0];
+const gp=Math.abs(w[met]-tg);
+$('worst').textContent='Furthest from target: '+w.n+', '+gp+(d.lo?' days over':' points under')+'. I would review calls with that market\u2019s managers before deciding whether the cause is learning, product, process or coverage.';
+}
+
+function decisions(){
+$('rows').innerHTML=P.map(p=>{
+let d,cls,why;
+if(p.g<TH.stop){d='Stop';cls='stop';why='behaviour barely moved';}
+else if(p.g>=TH.scale&&p.up>=TH.up){d='Scale';cls='scale';why='behaviour moved and people used it';}
+else if(p.g>=TH.scale){d='Change';cls='change';why='it works for those who use it, so fix reach';}
+else{d='Change';cls='change';why='some movement, so test a revised design';}
+return '<tr><td>'+p.n+'</td><td>'+p.up+'%</td><td>+'+p.g+' pts</td><td><span class="d '+cls+'">'+d+'</span>, '+why+'</td></tr>';
+}).join('');
+}
+
+function buildThr(){
+const defs=[['scale','Scale when gain is at least',20,'pts'],['stop','Stop when gain is below',15,'pts'],['up','Scale only when uptake is at least',100,'%']];
+$('thr').innerHTML=defs.map(d=>'<div class="sl"><label for="t-'+d[0]+'">'+d[1]+'</label><input type="range" id="t-'+d[0]+'" min="0" max="'+d[2]+'" value="'+TH[d[0]]+'"><output id="o-'+d[0]+'">'+TH[d[0]]+' '+d[3]+'</output></div>').join('');
+defs.forEach(d=>$('t-'+d[0]).addEventListener('input',e=>{TH[d[0]]=+e.target.value;$('o-'+d[0]).textContent=TH[d[0]]+' '+d[3];decisions();}));
+}
+
+function buildMet(){
+$('met').innerHTML=Object.keys(MD).map(k=>'<button type="button" aria-pressed="'+(k===met)+'" data-k="'+k+'">'+MD[k].b+'</button>').join('');
+$('met').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;met=b.dataset.k;
+document.querySelectorAll('#met button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===met));bars();});
+}
+
+buildSliders();alloc();buildMet();bars();buildThr();decisions();
+</script>
+</body>
+</html>
